@@ -88,9 +88,12 @@ fi
 export APP_URL="$url"
 
 # ---- storage volume -------------------------------------------------------------------
-# Never the image's baked database: the bundled MySQL is not started, and Railway's image
-# unpacking can bring back files a later layer deleted.
+# Railway's image unpacking can bring back files a later layer deleted (seen here on the first
+# draft deploy), so the deletions that matter are redone on every boot: the image's baked
+# database, which is never started, and Ubuntu's default nginx site, which upstream's
+# Dockerfile removes and which otherwise stops nginx with "duplicate default server".
 rm -rf /var/lib/mysql/* 2>/dev/null
+rm -f /etc/nginx/sites-enabled/default /etc/nginx/conf.d/default.conf
 if [ ! -d "$STORAGE/framework" ]; then
   log "seeding the empty storage volume"
   cp -a "$STORAGE.dist/." "$STORAGE/"
