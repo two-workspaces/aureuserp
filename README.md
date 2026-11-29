@@ -12,9 +12,9 @@ Deploy and open the Railway domain. The first boot creates the database, which t
 
 **Why the admin is created for you:** AureusERP's own Docker image ships with an installed database and a fixed `admin@example.com` / `password` login. On a public address that is an open door, so this template throws that database away, installs a fresh one in the MySQL service and creates only the admin from your variables. There is no public sign-up; further users are added by the admin from the Users page.
 
-**Modules:** a new server has the core only. Open Plugins in the admin panel and install what you need (Accounting, Invoices, Sales, Purchases, Inventory, CRM, Projects, Employees, Time Off, Recruitment, Website, Point of Sale and more). Installing a module creates its tables and can take a minute or two; a module's dependencies are installed with it.
+**Modules:** a new server has the core only. Open Plugins in the admin panel and install what you need (Accounting, Invoices, Sales, Purchases, Inventory, CRM, Projects, Employees, Time Off, Recruitment, Website, Point of Sale and more). Installing a module creates its tables and takes from a few seconds to about a minute; a module's dependencies are installed with it. The Website and Blogs modules add a public site at the root address, with customer sign-up at `/register`: install them only if you want that. The `/pos` address answers with an error until the Point of Sale module is installed.
 
-**Memory:** AureusERP starts on 0.5 GB, with fewer web workers and the queue run every 15 seconds, but give the service 1 GB or more for real work: installing a large module peaks near 450 MB. MySQL uses about 250 MB. Under 400 MB the service shows a "needs more memory" page instead of crashing.
+**Memory:** both services start on 0.5 GB: AureusERP then runs fewer web workers and works the queue every 15 seconds. Signing in, installing nine modules from the admin panel and creating records worked at that size in testing, with AureusERP at about 350 MB and MySQL at about 375 MB, so there is little room left; give each service 1 GB or more for real work. Under 400 MB AureusERP shows a "needs more memory" page instead of crashing.
 
 **Email:** emails (password resets, invitations) are written to the service's Deploy Logs until you set up SMTP, so a forgotten admin password can still be reset by requesting a reset and opening the link from the logs. For real email add `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS` as variables on the AureusERP service. Railway allows outbound SMTP on the Pro plan and above.
 
@@ -51,7 +51,9 @@ Deploy and open the Railway domain. The first boot creates the database, which t
 - **First boot:** the entrypoint waits for MySQL, runs upstream's installer (`erp:install`) with your admin, and only then starts the web server. Later boots run pending migrations, so an upgrade is a redeploy of a newer image.
 - **Secrets:** the admin password, `APP_KEY` and the database passwords are generated per deploy. Upstream's image carries one baked `APP_KEY` shared by everyone who runs it; this template never uses it. If `APP_KEY` is emptied, a replacement is generated once and kept on the volume.
 - **Never crash-looping on a variable:** if MySQL isn't answering, `ADMIN_EMAIL` isn't an email address, the install fails or memory is too low, the service shows a page saying what to fix, and the deploy logs say the same.
-- **Sized to the plan:** PHP-FPM workers are capped from the service's memory limit, and the scheduler runs `schedule:run` once a minute instead of keeping a 100 MB process resident.
+- **Sized to the plan:** PHP-FPM workers are capped from the service's memory limit, and the scheduler runs `schedule:run` once a minute instead of keeping a 100 MB process resident. MySQL runs with a 64 MB buffer pool and small table caches.
+- **Plugin installs take effect at once:** upstream's image tells PHP never to re-read changed files, which left newly installed modules answering 404 until a restart; this template turns the check back on.
+- **Errors in the logs:** application errors go to the service's Deploy Logs, not to a file on the volume.
 
 ## Why Deploy AureusERP on Railway?
 
