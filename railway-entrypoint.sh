@@ -71,7 +71,7 @@ fi
 # ---- variables ------------------------------------------------------------------------
 case "${DB_HOST:-}" in
   '' | 127.0.0.1 | localhost)
-    fail "AureusERP has no database" "<code>DB_HOST</code> is empty. This template keeps its data in the MySQL service: set <code>DB_HOST</code> back to <code>\${{MySQL.RAILWAY_PRIVATE_DOMAIN}}</code> and redeploy." ;;
+    fail "AureusERP has no database" "<code>DB_HOST</code> is empty or points at this container. This template keeps its data in the MySQL service: set <code>DB_HOST</code> back to <code>\${{MySQL.RAILWAY_PRIVATE_DOMAIN}}</code> and redeploy." ;;
 esac
 export DB_PORT="${DB_PORT:-3306}"
 
