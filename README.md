@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/aureus-erp?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=aureuserp)
 
-AureusERP (Aureus ERP) is an open-source ERP built on Laravel and FilamentPHP. One admin panel covers accounting and invoicing, sales and purchases, inventory, CRM, projects and timesheets, employees, time off and recruitment, and you install only the modules you need from its plugin manager. This template runs AureusERP 1.8.0 on Railway with its own MySQL database, uploads on a volume, the queue worker and scheduler running, and your admin account created on the first boot.
+[AureusERP](https://github.com/aureuserp/aureuserp) (Aureus ERP) is an open-source ERP built on Laravel and FilamentPHP. One admin panel covers accounting and invoicing, sales and purchases, inventory, CRM, projects and timesheets, employees, time off and recruitment, and you install only the modules you need from its plugin manager. This template runs AureusERP 1.8.0 on Railway with its own MySQL database, uploads on a volume, the queue worker and scheduler running, and your admin account created on the first boot.
 
 This is a community template, not made or supported by the AureusERP authors.
 
